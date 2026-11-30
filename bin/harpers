@@ -1,0 +1,31 @@
+#!/usr/bin/env -S deno run --quiet --allow-net=harpers.org --allow-env
+// Prints the latest Harper's Findings, one sentence a line, then the Harper's Index.
+// fish_greeting shows a random line of its output.
+import { load } from "npm:cheerio@1.2.0";
+import { sentences } from "npm:sbd@1.0.19";
+
+const FINDINGS = "https://harpers.org/sections/findings/";
+const INDEX = "https://harpers.org/harpers-index/";
+const CONTINUATIONS = ["Who", "In", "By", "Of", "On", "That"];
+
+const page = (url: string | URL) => fetch(url).then((r) => r.text()).then(load);
+
+const findings = page(FINDINGS)
+  .then(($) => page(new URL($(".card a").attr("href")!, FINDINGS)))
+  .then(($) => sentences($(".wysiwyg-content > p").text()));
+const index = page(INDEX)
+  .then(($) =>
+    $(".index-statement")
+      .map((_, s) => $("> p", s).text() + $("> span", s).text().trim().replace(/\s+/g, " "))
+      .get()
+  )
+  .then((lines: string[]) =>
+    lines.reduce<string[]>(
+      (acc, line) =>
+        acc.length && CONTINUATIONS.some((c) => line.startsWith(c))
+          ? (acc[acc.length - 1] += `, ${line}`, acc)
+          : [...acc, line],
+      [],
+    )
+  );
+console.log((await Promise.all([findings, index])).flat().join("\n"));

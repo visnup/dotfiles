@@ -1,2 +1,4 @@
-10 0 1 * *	curl -s https://visnup-harpers.web.val.run >$HOME/.motd
+PATH=/opt/homebrew/bin:/usr/bin:/bin
+10 0 1 * *	$HOME/Developer/visnup/dotfiles/bin/harpers >$HOME/.motd.new && mv $HOME/.motd.new $HOME/.motd
+*/5 * * * *	$HOME/Developer/visnup/homebridge/ecowitt/log.sh
 10 0 * * *	/usr/local/bin/docker system prune --force --volumes --filter label!=prune >/dev/null 2>&1
