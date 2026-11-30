@@ -118,7 +118,7 @@
     "option_as_meta": true,
   },
   "theme": {
-    "mode": "dark",
+    "mode": "system",
     "light": "Catppuccin Latte",
     "dark": "Catppuccin Macchiato"
   },
