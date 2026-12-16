@@ -1,4 +1,4 @@
-This file lives in a public dotfiles repo. Keep it public-facing — no private names, paths, projects, credentials or anything embarassing.
+This file lives in a public dotfiles repo. Keep it public-facing — no private names, paths, projects, credentials or anything embarrassing.
 
 # Code comments
 
@@ -68,6 +68,12 @@ When a failure looks like an upstream regression (a dependency, base image or to
 
 Label every diagnosis: "reproduced", "hypothesis, untested", "fits the data but not reproduced". "Found it" and "Confirmed" mean verified end to end. When a confident claim proves wrong, say so plainly and carry the correction forward.
 
+Don't stack fixes. When a fix doesn't work, revert it before you try the next. Where you can't reproduce a bug, say so. Then instrument it rather than guess again.
+
+# Plans
+
+Before you settle an overarching plan or a strategic decision, have a Fable subagent review it. That covers a roadmap, a choice between approaches, and a result that changes direction. Give it the docs and code to read and the questions to answer. Say which of its changes you took. Routine steps and single measurements don't need one.
+
 # Reporting
 
 Don't mention passing lint, type checks or builds. Mention tests you ran. Report every failure, with its output. Don't mention that changes aren't committed. A repo connected to Vercel deploys from `main` on its own, so don't mention or check deploys.
@@ -82,6 +88,8 @@ Don't mention passing lint, type checks or builds. Mention tests you ran. Report
 # Long-running commands
 
 Tests, CI watches, deploys, long installs: `run_in_background: true`, then keep working or end the turn. Run the bare command — no `| tail`, `| head` (buffers until exit), or redirects to a file (the harness never sees it). For interim output, read the output file the harness provides.
+
+Wrap a long run in `timeout`, at about twice its expected runtime. A script that runs past about 30 seconds prints coarse progress to stderr, like `games: 40% after 26s`.
 
 Never poll a background command — no `sleep` loops, no `pgrep` loops, no status checks, no Monitor. The harness re-invokes you when it finishes. Monitor is only for things the harness can't track, like a process we're debugging.
 
