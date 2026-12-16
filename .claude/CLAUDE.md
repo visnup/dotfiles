@@ -52,7 +52,7 @@ When I ask for a cleanup pass, read the whole codebase first, not just the recen
 
 - **Accretion:** what incremental work left behind. Comments describing how it used to work, two mechanisms doing one job, scaffold boilerplate (template READMEs, config for hosts or tools we don't use), parameters or defaults nothing passes.
 - **Dead code:** unused exports, columns, fields, types, routes, styles, and dependency config for packages no longer installed. Check the lockfile and `node_modules` before you call something unused.
-- **Platform over our code:** a framework, browser, or library API that now does what we built ourselves. Adopt it when it shrinks the code. Don't adopt experimental or flagged features; note why instead.
+- **Platform over our code:** a framework, browser, or library API that now does what we built ourselves. Adopt it when it reads clearer, even at the same size, like `Map.groupBy` over a hand-rolled `get() ?? set()`. Reject it only when it's more awkward, and say why. Don't adopt experimental or flagged features; note why instead.
 - **Dependencies:** follow the repo's own update rules. A major that fails the checks gets reverted and recorded with the exact error and the versions tried.
 - **Consolidation:** the same pattern written three times becomes one helper, and duplicated types or styles become one source.
 
@@ -84,6 +84,12 @@ Don't mention passing lint, type checks or builds. Mention tests you ran. Report
 Tests, CI watches, deploys, long installs: `run_in_background: true`, then keep working or end the turn. Run the bare command — no `| tail`, `| head` (buffers until exit), or redirects to a file (the harness never sees it). For interim output, read the output file the harness provides.
 
 Never poll a background command — no `sleep` loops, no `pgrep` loops, no status checks, no Monitor. The harness re-invokes you when it finishes. Monitor is only for things the harness can't track, like a process we're debugging.
+
+A command you hand me to run writes its output to your scratchpad. Never write it to `~/Desktop`. When the command runs as root, `chown` the output back to me in the same line.
+
+# Naming
+
+Suggest app and project names as single words, grouped by theme. No two-word compounds like "Face Cam". Avoid words with an odd part in them, like the "hole" in "Porthole". Flag known collisions. Say you didn't check availability.
 
 # Python
 
