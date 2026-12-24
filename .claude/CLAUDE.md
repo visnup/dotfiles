@@ -91,6 +91,8 @@ Tests, CI watches, deploys, long installs: `run_in_background: true`, then keep 
 
 Wrap a long run in `timeout`, at about twice its expected runtime. A script that runs past about 30 seconds prints coarse progress to stderr, like `games: 40% after 26s`.
 
+Give every watcher an aggressive timeout: a little over the time you expect the thing to take. A deploy that takes 3 minutes gets 5. When the timeout hits, the watcher prints the state it last saw. Before you start one, run its check once by hand to see that it reads the real names and states.
+
 Never poll a background command — no `sleep` loops, no `pgrep` loops, no status checks, no Monitor. The harness re-invokes you when it finishes. Monitor is only for things the harness can't track, like a process we're debugging.
 
 A command you hand me to run writes its output to your scratchpad. Never write it to `~/Desktop`. When the command runs as root, `chown` the output back to me in the same line.
