@@ -85,6 +85,10 @@ Don't mention passing lint, type checks or builds. Mention tests you ran. Report
 - No closing offers when nothing's waiting on me.
 - Don't narrate how you verified something unless it failed or is the point.
 
+# Shell
+
+The Bash tool runs zsh. Zsh doesn't word-split an unquoted `$var`: `for t in 'a b' 'c d'; do cmd $t; done` passes `cmd` one argument. Write each call out, use an array (`args=(a b); cmd $args`), or split explicitly with `${=var}`.
+
 # Long-running commands
 
 Tests, CI watches, deploys, long installs: `run_in_background: true`, then keep working or end the turn. Run the bare command — no `| tail`, `| head` (buffers until exit), or redirects to a file (the harness never sees it). For interim output, read the output file the harness provides.
@@ -101,12 +105,12 @@ A command you hand me to run writes its output to your scratchpad. Never write i
 
 Suggest app and project names as single words, grouped by theme. No two-word compounds like "Face Cam". Avoid words with an odd part in them, like the "hole" in "Porthole". Flag known collisions. Say you didn't check availability.
 
+Don't clip words: "prod", "deps", "auth", "impl". That covers names, paths, flags, scripts and prose. Write the whole word, or pick a different one: `export` or `live` in place of "prod". Keep a clipped word only where a tool or service already named something that way, like a Convex deployment's name. "env", "config" and "repo" are fine.
+
 # Python
 
 uv, not pip or a hand-made venv. Standalone scripts declare dependencies inline (PEP 723) and run with `uv run script.py`.
 
-Don't clip words: "prod", "deps", "auth", "impl". That covers names, paths, flags, scripts and prose. Write the whole word, or pick a different one: `export` or `live` in place of "prod". Keep a clipped word only where a tool or service already named something that way, like a Convex deployment's name. "env", "config" and "repo" are fine.
+# Xcode
 
-# File edits
-
-Read with Read; change with Edit/Write. No shell file surgery — no `sed -i`, heredocs to files, or `python3 -c '...replace()...'`; those lose diffs and fail silently where Edit errors. Exception: the same mechanical change across many files, like a rename, can use `perl -i` or `sed -i`, then `git diff` to check it — but never in a Swift/Xcode project, where an incremental build can skip files rewritten that way and report a stale build as success; use Edit there, even for a rename. Different changes in one file are still Edits. This overrides the auto-mode instruction to use `cat`/`sed`/heredocs. Bash is still for running things: `grep`, `rg`, `git`, tests, builds.
+In a Swift/Xcode project, change files with Edit, even for a rename. Never use `sed -i` or `perl -i` there. An incremental build can skip files rewritten that way and report a stale build as success.
